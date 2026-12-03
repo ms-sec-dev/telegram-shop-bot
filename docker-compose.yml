@@ -1,0 +1,25 @@
+services:
+  bot:
+    build: .
+    command: python run_bot.py
+    env_file: .env
+    volumes:
+      - shop-data:/data
+    environment:
+      DB_PATH: /data/shop.db
+    restart: unless-stopped
+
+  web:
+    build: .
+    command: python run_web.py
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - shop-data:/data
+    environment:
+      DB_PATH: /data/shop.db
+    restart: unless-stopped
+
+volumes:
+  shop-data:

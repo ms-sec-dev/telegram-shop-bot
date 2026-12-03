@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}پنل فروشگاه{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  {% if user %}
+  <header class="topbar">
+    <div class="brand">🛍 پنل فروشگاه</div>
+    <nav>
+      <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">داشبورد</a>
+      <a href="/orders" class="{% if request.url.path.startswith('/orders') %}active{% endif %}">سفارش‌ها</a>
+      <a href="/products" class="{% if request.url.path.startswith('/products') %}active{% endif %}">محصولات</a>
+      <a href="/coupons" class="{% if request.url.path.startswith('/coupons') %}active{% endif %}">تخفیف‌ها</a>
+    </nav>
+    <a class="logout" href="/logout">خروج</a>
+  </header>
+  {% endif %}
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

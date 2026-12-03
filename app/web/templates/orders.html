@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}سفارش‌ها{% endblock %}
+{% block content %}
+<h1>سفارش‌ها</h1>
+<div class="filters">
+  <a class="chip {% if not active %}active{% endif %}" href="/orders">همه</a>
+  {% for key, label in statuses.items() %}
+  <a class="chip {% if active == key %}active{% endif %}" href="/orders?status={{ key }}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="card">
+  {% if orders %}
+  <table>
+    <thead><tr><th>کد</th><th>مبلغ</th><th>وضعیت</th><th>تلفن</th><th>تاریخ</th><th></th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.code }}</td>
+        <td>{{ money(order.total) }}</td>
+        <td><span class="badge {{ order.status }}">{{ status_badge(order.status) }}</span></td>
+        <td class="muted">{{ order.phone or '—' }}</td>
+        <td class="muted">{{ order.created_at }}</td>
+        <td><a class="btn small" href="/orders/{{ order.id }}">جزئیات</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">سفارشی با این وضعیت وجود ندارد.</p>
+  {% endif %}
+</div>
+{% endblock %}

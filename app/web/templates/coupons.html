@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}کدهای تخفیف{% endblock %}
+{% block content %}
+<h1>کدهای تخفیف</h1>
+<div class="grid-2">
+  <div class="card">
+    <table>
+      <thead><tr><th>کد</th><th>درصد</th><th>استفاده</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        {% for coupon in coupons %}
+        <tr>
+          <td><code>{{ coupon.code }}</code></td>
+          <td>{{ coupon.percent }}٪</td>
+          <td>{{ coupon.used }}{% if coupon.max_uses %} / {{ coupon.max_uses }}{% endif %}</td>
+          <td>{% if coupon.is_active %}<span class="badge paid">فعال</span>{% else %}<span class="badge canceled">غیرفعال</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card form">
+    <h3>کد جدید</h3>
+    <form method="post" action="/coupons">
+      <label>کد
+        <input name="code" placeholder="SUMMER20" required>
+      </label>
+      <label>درصد تخفیف
+        <input name="percent" type="number" min="1" max="100" value="10" required>
+      </label>
+      <label>حداکثر استفاده (۰ = نامحدود)
+        <input name="max_uses" type="number" min="0" value="0">
+      </label>
+      <button class="btn primary" type="submit">ساخت کد</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

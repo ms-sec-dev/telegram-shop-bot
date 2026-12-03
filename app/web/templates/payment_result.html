@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نتیجه پرداخت</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card result {{ 'ok' if ok else 'fail' }}">
+      <div class="icon">{{ '✅' if ok else '⚠️' }}</div>
+      <h1>{{ 'پرداخت موفق' if ok else 'پرداخت ناموفق' }}</h1>
+      <p>{{ message }}</p>
+      {% if order %}<p class="muted">سفارش {{ order.code }} — {{ money(order.total) }}</p>{% endif %}
+      <p class="muted">می‌توانید به تلگرام برگردید و وضعیت سفارش را ببینید.</p>
+    </div>
+  </main>
+</body>
+</html>

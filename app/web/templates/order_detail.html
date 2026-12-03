@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}سفارش {{ order.code }}{% endblock %}
+{% block content %}
+<p><a href="/orders">← بازگشت به سفارش‌ها</a></p>
+<h1>سفارش {{ order.code }}</h1>
+<p class="muted">ثبت‌شده در {{ order.created_at }}</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>اقلام</h3>
+    <table>
+      <thead><tr><th>محصول</th><th>قیمت</th><th>تعداد</th></tr></thead>
+      <tbody>
+        {% for item in order.items %}
+        <tr><td>{{ item.title }}</td><td>{{ money(item.price) }}</td><td>{{ item.qty }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="total">جمع: {{ money(order.subtotal) }}</p>
+    {% if order.discount %}<p class="muted">تخفیف: −{{ money(order.discount) }}</p>{% endif %}
+    <p class="total">قابل پرداخت: <strong>{{ money(order.total) }}</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>اطلاعات مشتری</h3>
+    <p>آیدی: <code>{{ order.user_id }}</code></p>
+    <p>تلفن: {{ order.phone or '—' }}</p>
+    <p>آدرس: {{ order.address or '—' }}</p>
+    {% if order.ref_id %}<p>کد رهگیری پرداخت: <code>{{ order.ref_id }}</code></p>{% endif %}
+
+    <h3>تغییر وضعیت</h3>
+    <form method="post" action="/orders/{{ order.id }}/status" class="inline">
+      <select name="status">
+        {% for key, label in statuses.items() %}
+        <option value="{{ key }}" {% if order.status == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn primary" type="submit">ذخیره</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
