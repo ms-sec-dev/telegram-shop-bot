@@ -34,6 +34,7 @@ class Settings:
     zarinpal_merchant_id: str = os.getenv("ZARINPAL_MERCHANT_ID", "")
     zarinpal_sandbox: bool = _bool("ZARINPAL_SANDBOX", True)
 
+    telegram_proxy: str = os.getenv("TELEGRAM_PROXY", "")
     currency: str = os.getenv("CURRENCY", "تومان")
 
 
