@@ -11,7 +11,7 @@
     <table>
       <thead><tr><th>محصول</th><th>قیمت</th><th>تعداد</th></tr></thead>
       <tbody>
-        {% for item in order.items %}
+        {% for item in order['items'] %}
         <tr><td>{{ item.title }}</td><td>{{ money(item.price) }}</td><td>{{ item.qty }}</td></tr>
         {% endfor %}
       </tbody>

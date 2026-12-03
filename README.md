@@ -7,8 +7,22 @@
 ![aiogram](https://img.shields.io/badge/aiogram-3.x-2CA5E0)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-11%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-12%20passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+
+## 📸 تصاویر پنل
+
+| داشبورد | سفارش‌ها |
+| --- | --- |
+| ![داشبورد](docs/screenshots/panel-dashboard.png) | ![سفارش‌ها](docs/screenshots/panel-orders.png) |
+
+| جزئیات سفارش | محصولات |
+| --- | --- |
+| ![جزئیات سفارش](docs/screenshots/panel-order-detail.png) | ![محصولات](docs/screenshots/panel-products.png) |
+
+| کدهای تخفیف | ورود ادمین |
+| --- | --- |
+| ![کدهای تخفیف](docs/screenshots/panel-coupons.png) | ![ورود](docs/screenshots/panel-login.png) |
 
 ## ✨ امکانات
 
